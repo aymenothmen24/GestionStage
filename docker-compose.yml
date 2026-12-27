@@ -1,0 +1,53 @@
+services:
+
+  # Base de données MySQL
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: gestion_stages
+      MYSQL_USER: stages
+      MYSQL_PASSWORD: ${DB_PASSWORD:-stages123}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root123}
+    volumes:
+      # Les données restent même si le conteneur est supprimé
+      - db-data:/var/lib/mysql
+    healthcheck:
+      # Vérifie que MySQL est prêt
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Application Spring Boot, construite avec le Dockerfile
+  app:
+    build: .
+    ports:
+      # 8081 sur le PC -> 8080 dans le conteneur
+      - "8081:8080"
+    environment:
+      # Ces variables remplacent les valeurs de application.properties
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/gestion_stages
+      SPRING_DATASOURCE_USERNAME: stages
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-stages123}
+      APP_ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      APP_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      TZ: Africa/Tunis
+    depends_on:
+      # L'application attend que MySQL soit prêt
+      db:
+        condition: service_healthy
+
+  # phpMyAdmin : voir les tables dans le navigateur, sans écrire de SQL
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    ports:
+      # 127.0.0.1 : accessible seulement depuis ce PC
+      - "127.0.0.1:8082:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,4 @@
+# Seuls pom.xml et src sont utiles pour construire l'image
+*
+!pom.xml
+!src

@@ -29,5 +29,43 @@
                             th:href="@{/teacher/internships/{id}/observations(id=${id})}">Observations</a></li>
 </ul>
 
+<!-- Panneau bleu des pages connexion, accès refusé et page introuvable :
+     à gauche sur ordinateur, en haut sur téléphone. Chaque page donne son titre et son dessin -->
+<header class="login-intro" th:fragment="intro(title, visual)">
+    <p class="login-brand"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Gestion des stages</p>
+    <div class="login-pitch">
+        <h1 th:text="${title}">Titre</h1>
+        <div class="login-visual"><th:block th:replace="${visual}"></th:block></div>
+    </div>
+</header>
+
+<!-- Connexion : les étapes viennent de l'enum InternshipStep -->
+<ol class="login-steps" th:fragment="journey">
+    <li th:each="step : ${T(com.iit.stages.entity.InternshipStep).values()}" th:text="${step.label}">Étape</li>
+</ol>
+
+<!-- Accès refusé : un cadenas bloque le chemin -->
+<svg class="path-drawing" viewBox="0 0 440 200" aria-hidden="true" th:fragment="lockedPath">
+    <path class="path-line" d="M31 130h68M121 130h64"/>
+    <path class="path-line path-lost" d="M325 130h74"/>
+    <circle class="path-point" cx="20" cy="130" r="9"/>
+    <circle class="path-point" cx="110" cy="130" r="9"/>
+    <circle class="path-point path-lost" cx="410" cy="130" r="9"/>
+    <path class="lock-arc" d="M222 92V62a33 33 0 0 1 66 0v30"/>
+    <rect class="path-gold" x="195" y="86" width="120" height="98" rx="14"/>
+    <path class="lock-hole" d="M255 116a13 13 0 0 1 7 24l4 22h-22l4-22a13 13 0 0 1 7-24z"/>
+</svg>
+
+<!-- Page introuvable : le chemin se perd -->
+<svg class="path-drawing" viewBox="0 0 440 200" aria-hidden="true" th:fragment="lostPath">
+    <path class="path-line" d="M31 130h68"/>
+    <path class="path-line path-dashed" d="M121 130c50 0 40-88 84-88s26 96 74 88"/>
+    <circle class="path-point" cx="20" cy="130" r="9"/>
+    <circle class="path-point" cx="110" cy="130" r="9"/>
+    <circle class="path-ring" cx="345" cy="112" r="62"/>
+    <path class="path-question" d="M325 97a20 20 0 1 1 31 17c-8 5-11 9-11 17"/>
+    <circle class="path-gold" cx="345" cy="149" r="6"/>
+</svg>
+
 </body>
 </html>

@@ -383,3 +383,206 @@ body {
     font-size: 1.4rem;
     font-weight: 600;
 }
+
+/* Connexion, accès refusé et page introuvable : présentation à gauche, contenu à droite */
+.login-page {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+    background: white;
+}
+
+.login-intro {
+    background: var(--navy);
+    color: white;
+    padding: 1.5rem;
+}
+
+.login-brand {
+    font-weight: 600;
+    margin: 0;
+}
+
+.login-brand i {
+    color: var(--gold);
+    margin-right: 0.35rem;
+}
+
+.login-intro h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 1rem 0 0;
+    text-wrap: balance;
+}
+
+/* Le dessin est affiché seulement sur ordinateur */
+.login-visual {
+    display: none;
+    margin-top: 2.5rem;
+}
+
+.login-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.login-steps li {
+    position: relative;
+    color: #c5d1de;
+    padding: 0 0 1.5rem 2rem;
+}
+
+/* Le point de chaque étape */
+.login-steps li::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+}
+
+/* La ligne entre deux étapes */
+.login-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(0.35rem + 17px);
+    bottom: calc(-0.35rem + 4px);
+    left: 6px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* La dernière étape est l'arrivée : point plein */
+.login-steps li:last-child {
+    color: white;
+    padding-bottom: 0;
+}
+
+.login-steps li:last-child::before {
+    background: var(--gold);
+}
+
+/* Dessins des pages d'erreur : le chemin bloqué ou perdu */
+.path-drawing {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.path-line {
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 3;
+}
+
+.path-dashed {
+    stroke-dasharray: 2 12;
+    stroke-width: 4;
+}
+
+.path-point {
+    stroke: var(--gold);
+    stroke-width: 3;
+}
+
+.path-lost {
+    opacity: 0.4;
+}
+
+.path-gold {
+    fill: var(--gold);
+}
+
+.path-ring {
+    fill: var(--blue);
+}
+
+.path-question {
+    stroke: var(--gold);
+    stroke-width: 10;
+}
+
+.lock-arc {
+    stroke: #c5d1de;
+    stroke-width: 14;
+}
+
+.lock-hole {
+    fill: var(--navy);
+}
+
+.login-main {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 360px;
+}
+
+.login-box h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.login-help {
+    color: #5b6b7c;
+    margin-bottom: 1.5rem;
+}
+
+.login-box .form-control,
+.login-box .btn {
+    min-height: 48px;
+}
+
+/* Centre le texte des liens affichés comme des boutons */
+.login-box .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box .form-control {
+    border-color: #b9c4d0;
+    border-radius: 8px;
+}
+
+@media (min-width: 992px) {
+    .login-page {
+        grid-template-columns: 5fr 6fr;
+        grid-template-rows: none;
+    }
+
+    .login-intro {
+        display: flex;
+        flex-direction: column;
+        padding: 2.5rem 3.5rem;
+    }
+
+    .login-pitch {
+        margin: auto 0;
+        padding: 2rem 0;
+    }
+
+    .login-intro h1 {
+        font-size: 2.75rem;
+        max-width: 11em;
+        margin: 0;
+    }
+
+    .login-visual {
+        display: block;
+    }
+
+    .login-main {
+        align-items: center;
+    }
+}

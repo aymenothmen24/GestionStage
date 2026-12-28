@@ -8,11 +8,17 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Page introuvable - Gestion des stages</title>
 </head>
-<body class="centered-page">
-<main class="card welcome-card">
-    <h1>Page introuvable</h1>
-    <p class="text-muted" th:text="${message} ?: 'Cette page n\'existe pas.'">Message</p>
-    <a class="btn btn-primary" th:href="@{/}">Retour à l'accueil</a>
+<body class="login-page">
+
+<header th:replace="~{fragments :: intro('Le chemin s\'arrête ici', ~{fragments :: lostPath})}"></header>
+
+<main class="login-main">
+    <div class="login-box">
+        <h2>Page introuvable</h2>
+        <!-- "status" existe seulement pour une adresse inconnue : le message de Spring est alors technique -->
+        <p class="login-help" th:text="${status == null} ? ${message} : 'Cette page n\'existe pas.'">Message</p>
+        <a class="btn btn-primary w-100" th:href="@{/}">Retour à l'accueil</a>
+    </div>
 </main>
 </body>
 </html>

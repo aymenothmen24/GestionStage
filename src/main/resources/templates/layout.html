@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Modèle commun : chaque page donne son titre, le rôle, le menu actif et son contenu -->
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, role, active, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Jeton CSRF : api.js l'envoie pour prouver que la demande vient bien de notre site -->
+    <meta name="csrf-token" th:content="${_csrf.token}">
+    <meta name="csrf-header" th:content="${_csrf.headerName}">
+    <title th:text="${title} + ' - Gestion des stages'">Gestion des stages</title>
+</head>
+<body>
+
+<!-- Menu à gauche. Sur téléphone, il s'ouvre avec le bouton de la barre du haut -->
+<aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1">
+    <a class="sidebar-brand" th:href="@{/}"><i class="bi bi-mortarboard-fill"></i> Gestion des stages</a>
+    <nav class="nav flex-column" th:switch="${role}">
+        <th:block th:case="'admin'">
+            <a class="nav-link" th:href="@{/admin}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <i class="bi bi-speedometer2"></i> Tableau de bord
+            </a>
+            <a class="nav-link" th:href="@{/admin/students}" th:classappend="${active == 'students'} ? 'active'">
+                <i class="bi bi-mortarboard"></i> Étudiants
+            </a>
+            <a class="nav-link" th:href="@{/admin/teachers}" th:classappend="${active == 'teachers'} ? 'active'">
+                <i class="bi bi-person-workspace"></i> Enseignants
+            </a>
+            <a class="nav-link" th:href="@{/admin/companies}" th:classappend="${active == 'companies'} ? 'active'">
+                <i class="bi bi-building"></i> Entreprises
+            </a>
+            <a class="nav-link" th:href="@{/admin/internships}" th:classappend="${active == 'internships'} ? 'active'">
+                <i class="bi bi-briefcase"></i> Stages
+            </a>
+            <a class="nav-link" th:href="@{/admin/assignments}" th:classappend="${active == 'assignments'} ? 'active'">
+                <i class="bi bi-person-check"></i> Affectations
+            </a>
+        </th:block>
+        <th:block th:case="'teacher'">
+            <a class="nav-link" th:href="@{/teacher}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <i class="bi bi-people"></i> Mes étudiants
+            </a>
+        </th:block>
+        <th:block th:case="'student'">
+            <a class="nav-link" th:href="@{/student}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <i class="bi bi-briefcase"></i> Mon stage
+            </a>
+            <a class="nav-link" th:href="@{/student/progress}" th:classappend="${active == 'progress'} ? 'active'">
+                <i class="bi bi-graph-up"></i> Avancement
+            </a>
+            <a class="nav-link" th:href="@{/student/deliverables}" th:classappend="${active == 'deliverables'} ? 'active'">
+                <i class="bi bi-folder2-open"></i> Livrables
+            </a>
+            <a class="nav-link" th:href="@{/student/observations}" th:classappend="${active == 'observations'} ? 'active'">
+                <i class="bi bi-chat-left-text"></i> Observations
+            </a>
+        </th:block>
+    </nav>
+</aside>
+
+<div class="page">
+    <header class="topbar">
+        <button class="btn btn-light d-lg-none" type="button" aria-label="Ouvrir le menu"
+                data-bs-toggle="offcanvas" data-bs-target="#sidebar"><i class="bi bi-list"></i></button>
+        <h1 class="topbar-title" th:text="${title}">Titre</h1>
+        <div class="user-info" th:switch="${role}">
+            <span class="user-name" th:text="${userName}">Nom</span>
+            <span class="user-role" th:case="'admin'">Administrateur</span>
+            <span class="user-role" th:case="'teacher'">Enseignant</span>
+            <span class="user-role" th:case="'student'">Étudiant</span>
+        </div>
+        <form method="post" th:action="@{/logout}">
+            <button class="btn btn-light" title="Se déconnecter" aria-label="Se déconnecter"><i
+                    class="bi bi-box-arrow-right"></i></button>
+        </form>
+    </header>
+
+    <div class="content">
+        <!-- Messages envoyés par les contrôleurs après une action -->
+        <div class="alert alert-success" role="alert" th:if="${success}" th:text="${success}"></div>
+        <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
+
+        <main th:replace="${content}"></main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

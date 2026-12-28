@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Étapes du stage : terminées, en cours, à venir -->
+<ol class="steps" th:fragment="steps(internship)">
+    <li th:each="step : ${T(com.iit.stages.entity.InternshipStep).values()}"
+        th:with="done=${step.ordinal() < internship.currentStep.ordinal() or internship.status.name() == 'COMPLETED'}"
+        th:classappend="${done} ? 'done' : (${step == internship.currentStep} ? 'current')">
+        <span class="step-number"><i class="bi bi-check-lg" th:if="${done}"></i><span
+                th:unless="${done}" th:text="${step.ordinal() + 1}">1</span></span>
+        <span th:text="${step.label}">Étape</span>
+    </li>
+</ol>
+
+<!-- Avancement en pourcentage -->
+<div class="progress" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100"
+     th:fragment="progress(value)" th:attr="aria-valuenow=${value}">
+    <div class="progress-bar" th:style="'width: ' + ${value} + '%'"></div>
+</div>
+
+<!-- Onglets d'un stage, dans l'espace de l'enseignant -->
+<ul class="nav nav-tabs mb-4" th:fragment="internshipTabs(id, tab)">
+    <li class="nav-item"><a class="nav-link" th:classappend="${tab == 'details'} ? 'active'"
+                            th:href="@{/teacher/internships/{id}(id=${id})}">Stage</a></li>
+    <li class="nav-item"><a class="nav-link" th:classappend="${tab == 'meetings'} ? 'active'"
+                            th:href="@{/teacher/internships/{id}/meetings(id=${id})}">Réunions</a></li>
+    <li class="nav-item"><a class="nav-link" th:classappend="${tab == 'observations'} ? 'active'"
+                            th:href="@{/teacher/internships/{id}/observations(id=${id})}">Observations</a></li>
+</ul>
+
+</body>
+</html>

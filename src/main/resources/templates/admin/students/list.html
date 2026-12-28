@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Étudiants', 'admin', 'students', ~{::main})}">
+<body>
+<main>
+    <div class="page-actions">
+        <p class="text-muted mb-0">Liste des étudiants en stage</p>
+        <a class="btn btn-primary" th:href="@{/admin/students/new}"><i class="bi bi-plus-lg"></i> Ajouter un étudiant</a>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Filière</th>
+                    <th>Encadrant</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="student : ${students}">
+                    <td class="fw-semibold" th:text="${student.firstName + ' ' + student.lastName}"></td>
+                    <td th:text="${student.email}"></td>
+                    <td th:text="${student.program} ?: '–'"></td>
+                    <td th:text="${student.teacher != null} ? ${student.teacher.firstName + ' ' + student.teacher.lastName} : 'Non affecté'"
+                        th:classappend="${student.teacher == null} ? 'text-muted'"></td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-light" title="Modifier" aria-label="Modifier"
+                           th:href="@{/admin/students/{id}/edit(id=${student.id})}"><i class="bi bi-pencil"></i></a>
+                        <form method="post" th:action="@{/admin/students/{id}/delete(id=${student.id})}"
+                              onsubmit="return confirm('Supprimer cet étudiant et son stage ?')">
+                            <button class="btn btn-sm btn-light text-danger" title="Supprimer" aria-label="Supprimer"><i
+                                    class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td class="empty" colspan="5">Aucun étudiant pour le moment.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

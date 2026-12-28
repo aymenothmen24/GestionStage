@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Fiche étudiant', 'admin', 'students', ~{::main})}">
+<body>
+<main>
+    <form class="card form-card" method="post" novalidate th:object="${student}"
+          th:action="${student.id == null} ? @{/admin/students} : @{/admin/students/{id}(id=${student.id})}">
+        <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="firstName">Prénom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" th:field="*{firstName}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{firstName}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="lastName">Nom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" th:field="*{lastName}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{lastName}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="email">Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" th:field="*{email}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{email}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="phone">Téléphone</label>
+                <input type="tel" class="form-control" th:field="*{phone}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{phone}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="password">Mot de passe</label>
+                <input type="password" class="form-control" th:field="*{password}" autocomplete="new-password">
+                <div class="form-text"
+                     th:text="${student.id == null} ? '6 caractères minimum' : 'Laisser vide pour ne pas le changer'"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="program">Filière</label>
+                <input type="text" class="form-control" th:field="*{program}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{program}"></div>
+            </div>
+            <div class="col-12 form-actions">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a class="btn btn-light" th:href="@{/admin/students}">Annuler</a>
+            </div>
+        </div>
+    </form>
+</main>
+</body>
+</html>

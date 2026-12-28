@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Modifier la réunion', 'teacher', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <form class="card form-card mb-4" method="post" novalidate th:object="${meeting}"
+          th:action="@{/teacher/meetings/{id}(id=${meetingId})}">
+        <h2 class="section-title">Réunion</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="subject">Objet <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" th:field="*{subject}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{subject}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="meetingDate">Date et heure <span class="text-danger">*</span></label>
+                <input type="datetime-local" class="form-control" th:field="*{meetingDate}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{meetingDate}"></div>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="notes">Compte rendu</label>
+                <textarea class="form-control" rows="4" th:field="*{notes}" th:errorclass="is-invalid"></textarea>
+                <div class="invalid-feedback" th:errors="*{notes}"></div>
+            </div>
+            <div class="col-12 form-actions">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a class="btn btn-light"
+                   th:href="@{/teacher/internships/{id}/meetings(id=${internship.id})}">Annuler</a>
+            </div>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Mes étudiants', 'teacher', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <p class="text-muted" th:text="'Bonjour ' + ${teacher.firstName} + ', voici les étudiants que vous encadrez.'"></p>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-xl-4" th:each="student : ${students}">
+            <div class="card student-card">
+                <h2 class="card-name" th:text="${student.firstName + ' ' + student.lastName}">Nom</h2>
+                <p class="text-muted mb-3" th:text="${student.program} ?: 'Filière non renseignée'"></p>
+
+                <th:block th:if="${student.internship != null}">
+                    <p class="fw-semibold mb-1" th:text="${student.internship.title}">Sujet</p>
+                    <p class="small text-muted" th:text="${student.internship.company.name}">Entreprise</p>
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span th:text="'Étape : ' + ${student.internship.currentStep.label}"></span>
+                        <span th:text="${student.internship.progress} + ' %'"></span>
+                    </div>
+                    <div th:replace="~{fragments :: progress(${student.internship.progress})}"></div>
+                    <a class="btn btn-outline-primary btn-sm mt-3"
+                       th:href="@{/teacher/internships/{id}(id=${student.internship.id})}">Suivre le stage</a>
+                </th:block>
+                <p class="text-muted mb-0" th:if="${student.internship == null}">Pas encore de stage.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card empty" th:if="${#lists.isEmpty(students)}">Aucun étudiant ne vous est affecté.</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Mon stage', 'student', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <p class="text-muted" th:text="'Bonjour ' + ${student.firstName} + ', voici les informations de votre stage.'"></p>
+
+    <div class="card empty" th:if="${internship == null}">Votre stage n'est pas encore enregistré. Contactez l'administration.</div>
+
+    <th:block th:if="${internship != null}">
+        <div class="card mb-4">
+            <div class="card-heading">
+                <h2 class="section-title mb-0" th:text="${internship.title}">Sujet</h2>
+                <span class="status" th:classappend="'status-' + ${internship.status.name()}"
+                      th:text="${internship.status.label}"></span>
+            </div>
+            <dl class="info-list">
+                <dt>Entreprise</dt>
+                <dd th:text="${internship.company.name}"></dd>
+                <dt>Période</dt>
+                <dd th:text="${#temporals.format(internship.startDate, 'dd/MM/yyyy') + ' – ' + #temporals.format(internship.endDate, 'dd/MM/yyyy')}"></dd>
+                <dt>Encadrant</dt>
+                <dd th:text="${student.teacher != null} ? ${student.teacher.firstName + ' ' + student.teacher.lastName} : 'Pas encore affecté'"></dd>
+                <dt>Description</dt>
+                <dd class="text-block" th:text="${#strings.defaultString(internship.description, '–')}"></dd>
+            </dl>
+        </div>
+
+        <div class="card mb-4">
+            <h2 class="section-title">Progression</h2>
+            <ol th:replace="~{fragments :: steps(${internship})}"></ol>
+            <p class="mb-1" th:text="'Avancement : ' + ${internship.progress} + ' %'"></p>
+            <div th:replace="~{fragments :: progress(${internship.progress})}"></div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Réunions de suivi</h2>
+            <ul class="item-list">
+                <li th:each="meeting : ${meetings}">
+                    <span class="fw-semibold" th:text="${meeting.subject}"></span>
+                    <span class="text-muted small" th:text="${#temporals.format(meeting.meetingDate, 'dd/MM/yyyy HH:mm')}"></span>
+                    <p class="text-block mb-0" th:unless="${#strings.isEmpty(meeting.notes)}" th:text="${meeting.notes}"></p>
+                </li>
+            </ul>
+            <p class="text-muted mb-0" th:if="${#lists.isEmpty(meetings)}">Aucune réunion pour le moment.</p>
+        </div>
+    </th:block>
+</main>
+</body>
+</html>

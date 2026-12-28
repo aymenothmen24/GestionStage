@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Enseignants', 'admin', 'teachers', ~{::main})}">
+<body>
+<main>
+    <div class="page-actions">
+        <p class="text-muted mb-0">Liste des enseignants encadrants</p>
+        <a class="btn btn-primary" th:href="@{/admin/teachers/new}"><i class="bi bi-plus-lg"></i> Ajouter un enseignant</a>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Spécialité</th>
+                    <th>Étudiants suivis</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="teacher : ${teachers}">
+                    <td class="fw-semibold" th:text="${teacher.firstName + ' ' + teacher.lastName}"></td>
+                    <td th:text="${teacher.email}"></td>
+                    <td th:text="${teacher.specialty} ?: '–'"></td>
+                    <td th:text="${#lists.size(teacher.students)}"></td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-light" title="Modifier" aria-label="Modifier"
+                           th:href="@{/admin/teachers/{id}/edit(id=${teacher.id})}"><i class="bi bi-pencil"></i></a>
+                        <form method="post" th:action="@{/admin/teachers/{id}/delete(id=${teacher.id})}"
+                              onsubmit="return confirm('Supprimer cet enseignant ?')">
+                            <button class="btn btn-sm btn-light text-danger" title="Supprimer" aria-label="Supprimer"><i
+                                    class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(teachers)}">
+                    <td class="empty" colspan="5">Aucun enseignant pour le moment.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

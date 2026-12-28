@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Tableau de bord', 'admin', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <div class="alert alert-danger d-none" role="alert" id="error-message"></div>
+    <h2 class="section-title">Établissement</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <i class="bi bi-mortarboard"></i>
+                <span class="stat-value" th:text="${studentCount}">0</span>
+                <span class="stat-label">Étudiants</span>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <i class="bi bi-person-workspace"></i>
+                <span class="stat-value" th:text="${teacherCount}">0</span>
+                <span class="stat-label">Enseignants</span>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <i class="bi bi-building"></i>
+                <span class="stat-value" th:text="${companyCount}">0</span>
+                <span class="stat-label">Entreprises</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Valeurs remplies par JavaScript avec /api/internships/statistics -->
+    <h2 class="section-title">Stages</h2>
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <i class="bi bi-briefcase"></i>
+                <span class="stat-value" id="stat-total">–</span>
+                <span class="stat-label">Total</span>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <i class="bi bi-calendar-event"></i>
+                <span class="stat-value" id="stat-planned">–</span>
+                <span class="stat-label">Planifiés</span>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <i class="bi bi-hourglass-split"></i>
+                <span class="stat-value" id="stat-in-progress">–</span>
+                <span class="stat-label">En cours</span>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <i class="bi bi-check-circle"></i>
+                <span class="stat-value" id="stat-completed">–</span>
+                <span class="stat-label">Terminés</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- api.js en premier : l'autre fichier utilise ses fonctions -->
+    <script th:src="@{/js/api.js}"></script>
+    <script th:src="@{/js/statistics.js}"></script>
+</main>
+</body>
+</html>

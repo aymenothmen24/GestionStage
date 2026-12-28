@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Stages', 'admin', 'internships', ~{::main})}">
+<body>
+<main>
+    <div class="page-actions">
+        <p class="text-muted mb-0">Tous les stages et leur avancement</p>
+        <a class="btn btn-primary" th:href="@{/admin/internships/new}"><i class="bi bi-plus-lg"></i> Ajouter un stage</a>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Sujet</th>
+                    <th>Étudiant</th>
+                    <th>Entreprise</th>
+                    <th>Dates</th>
+                    <th>Avancement</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="internship : ${internships}">
+                    <td class="fw-semibold" th:text="${internship.title}"></td>
+                    <td th:text="${internship.student.firstName + ' ' + internship.student.lastName}"></td>
+                    <td th:text="${internship.company.name}"></td>
+                    <td class="text-nowrap" th:text="${#temporals.format(internship.startDate, 'dd/MM/yyyy') + ' – ' + #temporals.format(internship.endDate, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${internship.progress} + ' %'"></td>
+                    <td><span class="status" th:classappend="'status-' + ${internship.status.name()}"
+                              th:text="${internship.status.label}"></span></td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-light" title="Modifier" aria-label="Modifier"
+                           th:href="@{/admin/internships/{id}/edit(id=${internship.id})}"><i class="bi bi-pencil"></i></a>
+                        <form method="post" th:action="@{/admin/internships/{id}/delete(id=${internship.id})}"
+                              onsubmit="return confirm('Supprimer ce stage et tout son suivi ?')">
+                            <button class="btn btn-sm btn-light text-danger" title="Supprimer" aria-label="Supprimer"><i
+                                    class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(internships)}">
+                    <td class="empty" colspan="7">Aucun stage pour le moment.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

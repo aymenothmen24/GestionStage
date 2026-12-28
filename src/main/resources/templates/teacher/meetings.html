@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Réunions de suivi', 'teacher', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <ul th:replace="~{fragments :: internshipTabs(${internship.id}, 'meetings')}"></ul>
+    <p class="text-muted" th:text="'Stage de ' + ${internship.student.firstName + ' ' + internship.student.lastName}"></p>
+
+    <form class="card form-card mb-4" method="post" novalidate th:object="${meeting}"
+          th:action="@{/teacher/internships/{id}/meetings(id=${internship.id})}">
+        <h2 class="section-title">Ajouter une réunion</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="subject">Objet <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" th:field="*{subject}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{subject}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="meetingDate">Date et heure <span class="text-danger">*</span></label>
+                <input type="datetime-local" class="form-control" th:field="*{meetingDate}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{meetingDate}"></div>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="notes">Compte rendu</label>
+                <textarea class="form-control" rows="4" th:field="*{notes}" th:errorclass="is-invalid"></textarea>
+                <div class="invalid-feedback" th:errors="*{notes}"></div>
+            </div>
+            <div class="col-12 form-actions">
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="card">
+        <h2 class="section-title">Réunions</h2>
+        <ul class="item-list">
+            <li class="item-row" th:each="item : ${meetings}">
+                <div>
+                    <span class="fw-semibold" th:text="${item.subject}"></span>
+                    <span class="text-muted small" th:text="${#temporals.format(item.meetingDate, 'dd/MM/yyyy HH:mm')}"></span>
+                    <p class="text-block mb-0" th:unless="${#strings.isEmpty(item.notes)}" th:text="${item.notes}"></p>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-sm btn-light" title="Modifier" aria-label="Modifier"
+                       th:href="@{/teacher/meetings/{id}/edit(id=${item.id})}"><i class="bi bi-pencil"></i></a>
+                    <form method="post" th:action="@{/teacher/meetings/{id}/delete(id=${item.id})}"
+                          onsubmit="return confirm('Supprimer cette réunion ?')">
+                        <button class="btn btn-sm btn-light text-danger" title="Supprimer" aria-label="Supprimer"><i
+                                class="bi bi-trash"></i></button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+        <p class="text-muted mb-0" th:if="${#lists.isEmpty(meetings)}">Aucune réunion pour le moment.</p>
+    </div>
+</main>
+</body>
+</html>

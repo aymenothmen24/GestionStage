@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Observations', 'student', 'observations', ~{::main})}">
+<body>
+<main>
+    <p class="text-muted">Observations et recommandations de votre encadrant.</p>
+
+    <div class="card mb-3" th:each="observation : ${observations}">
+        <p class="text-muted small mb-2" th:text="${#temporals.format(observation.createdAt, 'dd/MM/yyyy')}"></p>
+        <p class="text-block mb-0" th:text="${observation.content}"></p>
+        <div class="recommendation" th:unless="${#strings.isEmpty(observation.recommendation)}">
+            <span class="fw-semibold">Recommandation</span>
+            <p class="text-block mb-0" th:text="${observation.recommendation}"></p>
+        </div>
+    </div>
+
+    <div class="card empty" th:if="${#lists.isEmpty(observations)}">Aucune observation pour le moment.</div>
+</main>
+</body>
+</html>

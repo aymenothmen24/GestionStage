@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Observations', 'teacher', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <!-- Page CSR : la liste et le formulaire sont gérés par JavaScript -->
+    <ul th:replace="~{fragments :: internshipTabs(${internship.id}, 'observations')}"></ul>
+    <p class="text-muted" th:text="'Stage de ' + ${internship.student.firstName + ' ' + internship.student.lastName}"></p>
+    <div class="alert alert-danger d-none" role="alert" id="error-message"></div>
+
+    <!-- data-internship-id donne l'id du stage à JavaScript -->
+    <form class="card form-card mb-4" id="observation-form" th:data-internship-id="${internship.id}">
+        <h2 class="section-title">Ajouter une observation</h2>
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label" for="content">Observation <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="content" rows="3" maxlength="2000" required></textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="recommendation">Recommandation</label>
+                <textarea class="form-control" id="recommendation" rows="3" maxlength="2000"></textarea>
+            </div>
+            <div class="col-12 form-actions">
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="card">
+        <h2 class="section-title">Observations</h2>
+        <ul class="item-list" id="observation-list">
+            <li class="text-muted">Chargement…</li>
+        </ul>
+    </div>
+
+    <!-- api.js en premier : l'autre fichier utilise ses fonctions -->
+    <script th:src="@{/js/api.js}"></script>
+    <script th:src="@{/js/observations.js}"></script>
+</main>
+</body>
+</html>

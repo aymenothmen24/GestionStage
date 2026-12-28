@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Suivi du stage', 'teacher', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <ul th:replace="~{fragments :: internshipTabs(${internship.id}, 'details')}"></ul>
+
+    <div class="card mb-4">
+        <div class="card-heading">
+            <h2 class="section-title mb-0" th:text="${internship.title}">Sujet</h2>
+            <span class="status" th:classappend="'status-' + ${internship.status.name()}"
+                  th:text="${internship.status.label}"></span>
+        </div>
+        <dl class="info-list">
+            <dt>Étudiant</dt>
+            <dd th:text="${internship.student.firstName + ' ' + internship.student.lastName}"></dd>
+            <dt>Entreprise</dt>
+            <dd th:text="${internship.company.name}"></dd>
+            <dt>Période</dt>
+            <dd th:text="${#temporals.format(internship.startDate, 'dd/MM/yyyy') + ' – ' + #temporals.format(internship.endDate, 'dd/MM/yyyy')}"></dd>
+            <dt>Description</dt>
+            <dd class="text-block" th:text="${#strings.defaultString(internship.description, '–')}"></dd>
+        </dl>
+    </div>
+
+    <div class="card mb-4">
+        <h2 class="section-title">Étapes du stage</h2>
+        <ol th:replace="~{fragments :: steps(${internship})}"></ol>
+        <form method="post" th:if="${internship.status.name() != 'COMPLETED'}"
+              th:action="@{/teacher/internships/{id}/validate(id=${internship.id})}"
+              onsubmit="return confirm('Valider cette étape ? Cette action est définitive.')">
+            <button class="btn btn-primary"><i class="bi bi-check-lg"></i>
+                <span th:text="'Valider l\'étape ' + ${internship.currentStep.label}">Valider</span></button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">Avancement déclaré par l'étudiant</h2>
+        <p class="mb-1" th:text="${internship.progress} + ' %'"></p>
+        <div th:replace="~{fragments :: progress(${internship.progress})}"></div>
+        <p class="text-block mt-3 mb-0" th:unless="${#strings.isEmpty(internship.progressNote)}"
+           th:text="${internship.progressNote}"></p>
+
+        <h2 class="section-title mt-4">Livrables</h2>
+        <ul class="item-list">
+            <li th:each="deliverable : ${internship.deliverables}">
+                <span class="fw-semibold" th:text="${deliverable.title}"></span>
+                <span class="text-muted small" th:text="${#temporals.format(deliverable.submittedAt, 'dd/MM/yyyy')}"></span>
+                <p class="text-block mb-1" th:unless="${#strings.isEmpty(deliverable.description)}"
+                   th:text="${deliverable.description}"></p>
+                <a target="_blank" rel="noopener" th:unless="${#strings.isEmpty(deliverable.link)}"
+                   th:href="${deliverable.link}">Ouvrir le lien</a>
+            </li>
+        </ul>
+        <p class="text-muted mb-0" th:if="${#lists.isEmpty(internship.deliverables)}">Aucun livrable déposé.</p>
+    </div>
+</main>
+</body>
+</html>

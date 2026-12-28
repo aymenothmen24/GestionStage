@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Affectations', 'admin', 'assignments', ~{::main})}">
+<body>
+<main>
+    <p class="text-muted">Choisissez l'enseignant encadrant de chaque étudiant.</p>
+
+    <div class="alert alert-warning" th:if="${#lists.isEmpty(teachers)}">Ajoutez d'abord un enseignant.</div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Étudiant</th>
+                    <th>Filière</th>
+                    <th>Enseignant encadrant</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="student : ${students}">
+                    <td class="fw-semibold" th:text="${student.firstName + ' ' + student.lastName}"></td>
+                    <td th:text="${student.program} ?: '–'"></td>
+                    <td>
+                        <form class="assign-form" method="post" th:action="@{/admin/assignments}">
+                            <input type="hidden" name="studentId" th:value="${student.id}">
+                            <select class="form-select form-select-sm" name="teacherId" required aria-label="Enseignant">
+                                <option value="">Non affecté</option>
+                                <option th:each="teacher : ${teachers}" th:value="${teacher.id}"
+                                        th:text="${teacher.firstName + ' ' + teacher.lastName}"
+                                        th:selected="${student.teacher != null and student.teacher.id == teacher.id}"></option>
+                            </select>
+                            <button class="btn btn-sm btn-primary">Affecter</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td class="empty" colspan="3">Aucun étudiant pour le moment.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

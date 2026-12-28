@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Livrables', 'student', 'deliverables', ~{::main})}">
+<body>
+<main>
+    <!-- Page CSR : la liste et le formulaire sont gérés par JavaScript -->
+    <div class="alert alert-danger d-none" role="alert" id="error-message"></div>
+
+    <form class="card form-card mb-4" id="deliverable-form" th:data-internship-id="${internship.id}">
+        <h2 class="section-title">Déposer un livrable</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="title">Titre <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="title" maxlength="255" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="link">Lien</label>
+                <input type="url" class="form-control" id="link" maxlength="255" placeholder="https://">
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="description">Description</label>
+                <textarea class="form-control" id="description" rows="3" maxlength="2000"></textarea>
+            </div>
+            <div class="col-12 form-actions">
+                <button type="submit" class="btn btn-primary">Déposer</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="card">
+        <h2 class="section-title">Mes livrables</h2>
+        <ul class="item-list" id="deliverable-list">
+            <li class="text-muted">Chargement…</li>
+        </ul>
+    </div>
+
+    <!-- api.js en premier : l'autre fichier utilise ses fonctions -->
+    <script th:src="@{/js/api.js}"></script>
+    <script th:src="@{/js/deliverables.js}"></script>
+</main>
+</body>
+</html>

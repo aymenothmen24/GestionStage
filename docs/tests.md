@@ -12,7 +12,7 @@ les données créées sont annulées à la fin de chaque test (rollback).
 | `ServiceTests` | Services | Règles métier, emails uniques, mots de passe | 11 |
 | `RestApiTests` | API REST | Codes HTTP, JSON, validation, erreurs | 11 |
 | `WebControllerTests` | Contrôleurs MVC et Thymeleaf | Pages, formulaires, redirections | 21 |
-| `SecurityTests` | Sécurité | Connexion, rôles, accès aux données d'un autre utilisateur | 12 |
+| `SecurityTests` | Sécurité | Connexion, rôles, accès aux données d'un autre utilisateur, front JavaScript | 14 |
 | `GestionStagesApplicationTests` | Application | Démarrage complet | 1 |
 
 ## Lancer les tests
@@ -21,7 +21,8 @@ MySQL doit être démarré et la base `gestion_stages` doit exister.
 
     .\mvnw.cmd test
 
-Résultat du 27/12/2026 : 63 tests, 0 échec.
+Résultat du 27/12/2026 (MySQL) : 63 tests, 0 échec.
+Résultat du 01/01/2027, après la séparation des deux fronts (base H2 en mémoire) : 65 tests, 0 échec.
 
 ## Défauts trouvés et corrigés
 

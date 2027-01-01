@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -136,6 +137,26 @@ class SecurityTests {
         mockMvc.perform(get("/login")).andExpect(status().isOk());
         mockMvc.perform(get("/admin").accept(MediaType.TEXT_HTML)).andExpect(redirectedUrl("/login"));
         mockMvc.perform(get("/api/companies")).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/me")).andExpect(status().isUnauthorized());
+    }
+
+    // Les pages du front JavaScript sont publiques, car elles ne contiennent aucune donnée
+    @Test
+    void javascriptFrontIsPublic() throws Exception {
+        for (String page : new String[] { "companies", "statistics", "progress", "deliverables", "observations" }) {
+            mockMvc.perform(get("/csr/" + page + ".html")).andExpect(status().isOk());
+        }
+    }
+
+    @Test
+    void currentUserIsGivenToJavascriptFront() throws Exception {
+        mockMvc.perform(get("/api/me").with(admin)).andExpect(jsonPath("$.role").value("admin"))
+                .andExpect(jsonPath("$.csrfHeader").isNotEmpty()).andExpect(jsonPath("$.csrfToken").isNotEmpty());
+        mockMvc.perform(get("/api/me").with(teacher1)).andExpect(jsonPath("$.role").value("teacher"))
+                .andExpect(jsonPath("$.internshipId").isEmpty());
+        mockMvc.perform(get("/api/me").with(student1)).andExpect(jsonPath("$.role").value("student"))
+                .andExpect(jsonPath("$.internshipId").value(internship.getId()));
+        mockMvc.perform(get("/api/me").with(student2)).andExpect(jsonPath("$.internshipId").isEmpty());
     }
 
     @Test
@@ -158,7 +179,6 @@ class SecurityTests {
         mockMvc.perform(get(pageUrl).with(teacher1)).andExpect(status().isOk());
         checkForbidden(pageUrl, teacher2);
         checkForbidden(pageUrl + "/meetings", teacher2);
-        checkForbidden(pageUrl + "/observations", teacher2);
     }
 
     @Test

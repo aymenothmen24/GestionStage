@@ -46,18 +46,7 @@ public class StudentSpaceController {
         return "student/dashboard";
     }
 
-    // Le formulaire est envoyé par JavaScript (CSR)
-    @GetMapping("/progress")
-    public String progress(Model model) {
-        return showInternshipPage("student/progress", model);
-    }
-
-    // Les livrables sont chargés par JavaScript (CSR)
-    @GetMapping("/deliverables")
-    public String deliverables(Model model) {
-        return showInternshipPage("student/deliverables", model);
-    }
-
+    // Sans stage, retour au tableau de bord
     @GetMapping("/observations")
     public String observations(Model model) {
         Optional<Internship> internship = findCurrentInternship();
@@ -66,16 +55,6 @@ public class StudentSpaceController {
         }
         model.addAttribute("observations", observationService.findByInternship(internship.get().getId()));
         return "student/observations";
-    }
-
-    // Ces pages ont besoin d'un stage : sinon, retour au tableau de bord
-    private String showInternshipPage(String page, Model model) {
-        Optional<Internship> internship = findCurrentInternship();
-        if (internship.isEmpty()) {
-            return "redirect:/student";
-        }
-        model.addAttribute("internship", internship.get());
-        return page;
     }
 
     private Optional<Internship> findCurrentInternship() {

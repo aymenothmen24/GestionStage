@@ -100,4 +100,4 @@ async function deleteCompany(company) {
 
 form.addEventListener("submit", saveCompany);
 cancelButton.addEventListener("click", resetForm);
-loadCompanies();
+startPage("Entreprises", "admin", "companies", loadCompanies);

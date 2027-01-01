@@ -101,7 +101,6 @@ class WebControllerTests {
         checkPage("/admin/teachers", "admin/teachers/list");
         checkPage("/admin/teachers/new", "admin/teachers/form");
         checkPage("/admin/teachers/" + teacher.getId() + "/edit", "admin/teachers/form");
-        checkPage("/admin/companies", "admin/companies");
         checkPage("/admin/internships", "admin/internships/list");
         checkPage("/admin/internships/new", "admin/internships/form");
         checkPage("/admin/internships/" + internship.getId() + "/edit", "admin/internships/form");
@@ -114,7 +113,6 @@ class WebControllerTests {
         String internshipUrl = "/teacher/internships/" + internship.getId();
         checkPage("/teacher", "teacher/dashboard");
         checkPage(internshipUrl, "teacher/internship");
-        checkPage(internshipUrl + "/observations", "teacher/observations");
         checkPage(internshipUrl + "/meetings", "teacher/meetings");
     }
 
@@ -122,8 +120,6 @@ class WebControllerTests {
     @WithMockUser(username = "etudiant@test.example", roles = "STUDENT")
     void studentPagesAreAvailable() throws Exception {
         checkPage("/student", "student/dashboard");
-        checkPage("/student/progress", "student/progress");
-        checkPage("/student/deliverables", "student/deliverables");
         checkPage("/student/observations", "student/observations");
     }
 
@@ -239,7 +235,7 @@ class WebControllerTests {
 
         mockMvc.perform(get("/student")).andExpect(status().isOk())
                 .andExpect(model().attributeDoesNotExist("internship"));
-        mockMvc.perform(get("/student/progress")).andExpect(redirectedUrl("/student"));
+        mockMvc.perform(get("/student/observations")).andExpect(redirectedUrl("/student"));
     }
 
     @Test

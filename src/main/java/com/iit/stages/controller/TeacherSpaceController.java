@@ -44,13 +44,6 @@ public class TeacherSpaceController {
         return "teacher/internship";
     }
 
-    // Les observations sont chargées par JavaScript (CSR)
-    @GetMapping("/internships/{id}/observations")
-    public String observations(@PathVariable Long id, Model model) {
-        model.addAttribute("internship", currentUserService.findAllowedInternship(id));
-        return "teacher/observations";
-    }
-
     @PostMapping("/internships/{id}/validate")
     public String validateStep(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         currentUserService.findAllowedInternship(id);

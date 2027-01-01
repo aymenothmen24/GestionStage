@@ -27,19 +27,13 @@ public class AdminController {
         this.companyService = companyService;
     }
 
-    // Les statistiques des stages sont chargées par JavaScript (CSR)
+    // Les statistiques des stages sont dans le front JavaScript (/csr/statistics.html)
     @GetMapping
     public String dashboard(Model model) {
         model.addAttribute("studentCount", studentService.findAll().size());
         model.addAttribute("teacherCount", teacherService.findAll().size());
         model.addAttribute("companyCount", companyService.findAll().size());
         return "admin/dashboard";
-    }
-
-    // Page presque vide : la liste est chargée par JavaScript (CSR)
-    @GetMapping("/companies")
-    public String companies() {
-        return "admin/companies";
     }
 
     @GetMapping("/assignments")

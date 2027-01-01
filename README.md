@@ -36,8 +36,14 @@ docker compose up --build -d
 
 Puis ouvrir http://localhost:8081. Le premier lancement télécharge les images et peut être long.
 
-Le front (Nginx : JavaScript, CSS, images) et le back (Spring Boot : pages Thymeleaf, API) ont chacun leur conteneur.
-Nginx transmet au back toutes les autres requêtes.
+L'application a deux fronts, avec la même connexion et le même menu :
+
+| Front | Adresses | Conteneur |
+|---|---|---|
+| Thymeleaf (SSR) | `/login`, `/admin`, `/teacher`, `/student` | `app` (Spring Boot, avec l'API `/api`) |
+| JavaScript (CSR) | `/csr/*.html` | `front` (Nginx) |
+
+Nginx reçoit toutes les requêtes et transmet à `app` celles qui ne sont pas pour le front JavaScript.
 
 | Action | Commande |
 |---|---|
@@ -82,7 +88,7 @@ Dossier Java : `src/main/java/com/iit/stages`. Ressources : `src/main/resources`
 | Étudiant | Rôle | Dossiers |
 |---|---|---|
 | 1 | SSR et interface web | `controller`, `templates`, `static/css`, `static/images` |
-| 2 | API REST et CSR | `restcontroller`, `dto`, `static/js` |
+| 2 | API REST et CSR | `restcontroller`, `dto`, `static/js`, `static/csr` |
 | 3 | Métier, persistance et intégration | `entity`, `repository`, `service`, fichiers Docker |
 
 Fichiers communs, à modifier seulement après accord du groupe :

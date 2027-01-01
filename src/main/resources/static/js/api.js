@@ -1,11 +1,15 @@
-// Fonctions communes à toutes les pages CSR
+// Fonctions communes à toutes les pages du front JavaScript (CSR)
+
+// Utilisateur connecté (nom, rôle, stage, jeton CSRF), rempli par startPage() dans layout.js
+let currentUser = null;
 
 // Appelle l'API et renvoie la réponse. En cas d'erreur, lance une exception avec le message du serveur.
 async function callApi(url, method = "GET", data = null) {
     const options = { method: method, headers: {} };
-    // Jeton CSRF, écrit par Thymeleaf dans la page : sans lui, Spring Security refuse les modifications
-    const csrfHeader = document.querySelector("meta[name='csrf-header']").content;
-    options.headers[csrfHeader] = document.querySelector("meta[name='csrf-token']").content;
+    // Jeton CSRF, donné par /api/me : sans lui, Spring Security refuse les modifications
+    if (currentUser !== null) {
+        options.headers[currentUser.csrfHeader] = currentUser.csrfToken;
+    }
 
     if (data !== null) {
         options.headers["Content-Type"] = "application/json";
@@ -16,6 +20,8 @@ async function callApi(url, method = "GET", data = null) {
     // 401 : la session est terminée, il faut se reconnecter
     if (response.status === 401) {
         window.location.href = "/login";
+        // La page change : on ne continue pas
+        return new Promise(() => {});
     }
     // 204 : l'action a réussi, mais il n'y a rien à lire (suppression)
     if (response.status === 204) {

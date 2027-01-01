@@ -2,7 +2,8 @@
 
 const form = document.getElementById("deliverable-form");
 const deliverableList = document.getElementById("deliverable-list");
-const deliverablesUrl = "/api/internships/" + form.dataset.internshipId + "/deliverables";
+// Adresse de l'API pour le stage de l'étudiant, connue après startPage()
+let deliverablesUrl = null;
 
 async function loadDeliverables() {
     try {
@@ -72,4 +73,7 @@ async function deleteDeliverable(deliverable) {
 }
 
 form.addEventListener("submit", addDeliverable);
-loadDeliverables();
+startPage("Livrables", "student", "deliverables", async user => {
+    deliverablesUrl = "/api/internships/" + user.internshipId + "/deliverables";
+    await loadDeliverables();
+});

@@ -18,7 +18,7 @@ services:
       timeout: 5s
       retries: 30
 
-  # Front : Nginx envoie le JavaScript, le CSS et les images, et transmet le reste à "app"
+  # Front JavaScript (CSR) : Nginx envoie ses pages, et transmet le reste à "app"
   front:
     build:
       context: .
@@ -30,7 +30,7 @@ services:
       app:
         condition: service_healthy
 
-  # Back : application Spring Boot (pages Thymeleaf et API REST), construite avec le Dockerfile
+  # Application Spring Boot : front Thymeleaf (SSR) et API REST, construite avec le Dockerfile
   app:
     build: .
     # Pas de "ports" : le back est accessible seulement par le front

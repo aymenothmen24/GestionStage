@@ -23,6 +23,8 @@ public class SecurityConfig {
                 // Pages d'erreur, page de connexion et fichiers du design : ouverts à tous
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers("/login", "/error", "/css/**", "/js/**", "/images/**").permitAll()
+                // Front JavaScript : pages sans données. Les données viennent de l'API, qui est protégée
+                .requestMatchers("/csr/**").permitAll()
 
                 // Pages (SSR)
                 .requestMatchers("/admin/**").hasRole("ADMIN")

@@ -2,7 +2,24 @@
 
 const form = document.getElementById("observation-form");
 const observationList = document.getElementById("observation-list");
-const observationsUrl = "/api/internships/" + form.dataset.internshipId + "/observations";
+// L'adresse de la page donne l'id du stage : /csr/observations.html?internship=3
+const internshipId = Number(new URLSearchParams(window.location.search).get("internship"));
+const observationsUrl = "/api/internships/" + internshipId + "/observations";
+
+async function loadPage() {
+    document.getElementById("details-tab").href = "/teacher/internships/" + internshipId;
+    document.getElementById("meetings-tab").href = "/teacher/internships/" + internshipId + "/meetings";
+    try {
+        const internship = await callApi("/api/internships/" + internshipId);
+        document.getElementById("student-name").textContent = "Stage de " + internship.studentName;
+        await loadObservations();
+    } catch (error) {
+        // Stage introuvable ou suivi par un autre enseignant : le formulaire ne sert à rien
+        form.classList.add("d-none");
+        observationList.replaceChildren();
+        showError(error.message);
+    }
+}
 
 async function loadObservations() {
     try {
@@ -65,4 +82,4 @@ async function deleteObservation(observation) {
 }
 
 form.addEventListener("submit", addObservation);
-loadObservations();
+startPage("Observations", "teacher", "dashboard", loadPage);

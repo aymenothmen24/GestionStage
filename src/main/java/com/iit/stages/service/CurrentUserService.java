@@ -50,6 +50,22 @@ public class CurrentUserService {
         return "Administration";
     }
 
+    // Rôle utilisé par le front JavaScript pour choisir le menu
+    public String getRole() {
+        if (hasRole("ADMIN")) {
+            return "admin";
+        }
+        return hasRole("TEACHER") ? "teacher" : "student";
+    }
+
+    // Id du stage de l'étudiant connecté. null : autre rôle, ou étudiant sans stage
+    public Long getCurrentInternshipId() {
+        if (!hasRole("STUDENT")) {
+            return null;
+        }
+        return internshipService.findByStudent(getCurrentStudent().getId()).map(Internship::getId).orElse(null);
+    }
+
     // Renvoie le stage seulement si l'utilisateur connecté a le droit de le voir
     public Internship findAllowedInternship(Long id) {
         Internship internship = internshipService.findById(id);

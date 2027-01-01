@@ -1,4 +1,4 @@
-// Tableau de bord de l'administrateur : statistiques des stages
+// L'administrateur consulte les statistiques des stages
 
 async function loadStatistics() {
     try {
@@ -12,4 +12,4 @@ async function loadStatistics() {
     }
 }
 
-loadStatistics();
+startPage("Statistiques", "admin", "statistics", loadStatistics);

@@ -36,10 +36,14 @@ docker compose up --build -d
 
 Puis ouvrir http://localhost:8081. Le premier lancement télécharge les images et peut être long.
 
+Le front (Nginx : JavaScript, CSS, images) et le back (Spring Boot : pages Thymeleaf, API) ont chacun leur conteneur.
+Nginx transmet au back toutes les autres requêtes.
+
 | Action | Commande |
 |---|---|
 | Voir l'état des conteneurs | `docker compose ps` |
 | Voir les messages de l'application | `docker compose logs -f app` |
+| Voir les requêtes reçues par le front | `docker compose logs -f front` |
 | Arrêter en gardant les données | `docker compose down` |
 | Arrêter et **effacer les données** | `docker compose down -v` |
 

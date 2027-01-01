@@ -18,12 +18,28 @@ services:
       timeout: 5s
       retries: 30
 
-  # Application Spring Boot, construite avec le Dockerfile
+  # Front : Nginx envoie le JavaScript, le CSS et les images, et transmet le reste à "app"
+  front:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      # 8081 sur le PC -> 80 dans le conteneur
+      - "8081:80"
+    depends_on:
+      app:
+        condition: service_healthy
+
+  # Back : application Spring Boot (pages Thymeleaf et API REST), construite avec le Dockerfile
   app:
     build: .
-    ports:
-      # 8081 sur le PC -> 8080 dans le conteneur
-      - "8081:8080"
+    # Pas de "ports" : le back est accessible seulement par le front
+    healthcheck:
+      # Vérifie que Spring Boot accepte les connexions
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
     environment:
       # Ces variables remplacent les valeurs de application.properties
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/gestion_stages

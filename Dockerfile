@@ -5,6 +5,8 @@ WORKDIR /app
 COPY pom.xml .
 RUN mvn -B -ntp dependency:go-offline
 COPY src ./src
+# Le JavaScript, le CSS et les images sont dans le conteneur du front (Nginx)
+RUN rm -rf src/main/resources/static
 # Les tests ont besoin de MySQL : on les lance avant, avec "mvnw test"
 RUN mvn -B -ntp package -DskipTests
 

@@ -17,7 +17,7 @@ const menus = {
     ],
     student: [
         { id: "dashboard", url: "/student", icon: "briefcase", label: "Mon stage" },
-        { id: "progress", url: "/csr/progress.html", icon: "graph-up", label: "Avancement" },
+        { id: "progress", url: "/student/progress", icon: "graph-up", label: "Avancement" },
         { id: "deliverables", url: "/csr/deliverables.html", icon: "folder2-open", label: "Livrables" },
         { id: "observations", url: "/student/observations", icon: "chat-left-text", label: "Observations" }
     ]

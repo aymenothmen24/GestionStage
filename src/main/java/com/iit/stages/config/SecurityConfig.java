@@ -33,7 +33,7 @@ public class SecurityConfig {
 
                 // API (CSR)
                 .requestMatchers("/api/companies/**", "/api/internships/statistics").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.PUT, "/api/internships/*/progress").hasRole("STUDENT")
+                .requestMatchers(HttpMethod.PUT, "/api/internships/*/progress").hasRole("TEACHER")
                 .requestMatchers(HttpMethod.POST, "/api/internships/*/observations").hasRole("TEACHER")
                 .requestMatchers(HttpMethod.DELETE, "/api/observations/*").hasRole("TEACHER")
                 .requestMatchers(HttpMethod.POST, "/api/internships/*/deliverables").hasRole("STUDENT")

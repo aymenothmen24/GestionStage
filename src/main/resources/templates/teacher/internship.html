@@ -35,7 +35,7 @@
     </div>
 
     <div class="card">
-        <h2 class="section-title">Avancement déclaré par l'étudiant</h2>
+        <h2 class="section-title">Avancement</h2>
         <p class="mb-1" th:text="${internship.progress} + ' %'"></p>
         <div th:replace="~{fragments :: progress(${internship.progress})}"></div>
         <p class="text-block mt-3 mb-0" th:unless="${#strings.isEmpty(internship.progressNote)}"

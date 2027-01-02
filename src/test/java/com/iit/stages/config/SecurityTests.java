@@ -192,6 +192,9 @@ class SecurityTests {
         observation.setContent("Bon travail");
         observationService.create(internship.getId(), observation);
 
+        mockMvc.perform(put(apiUrl + "/progress").with(teacher2).with(csrf())
+                .contentType(MediaType.APPLICATION_JSON).content("{\"progress\": 90}"))
+                .andExpect(status().isForbidden());
         mockMvc.perform(post(pageUrl + "/validate").with(teacher2).with(csrf())).andExpect(status().isForbidden());
         mockMvc.perform(post(pageUrl + "/meetings").with(teacher2).with(csrf())
                 .param("subject", "X").param("meetingDate", "2027-03-01T10:00")).andExpect(status().isForbidden());
@@ -205,6 +208,7 @@ class SecurityTests {
         mockMvc.perform(delete("/api/observations/" + observation.getId()).with(teacher2).with(csrf()))
                 .andExpect(status().isForbidden());
 
+        assertThat(internship.getProgress()).isZero();
         assertThat(internship.getCurrentStep()).isEqualTo(InternshipStep.ANALYSIS);
         assertThat(meetingService.findByInternship(internship.getId())).containsExactly(meeting);
         assertThat(meeting.getSubject()).isEqualTo("Suivi");
@@ -217,32 +221,28 @@ class SecurityTests {
         deliverable.setTitle("Rapport");
         deliverableService.create(internship.getId(), deliverable);
 
-        mockMvc.perform(put(apiUrl + "/progress").with(student2).with(csrf())
-                .contentType(MediaType.APPLICATION_JSON).content("{\"progress\": 90}"))
-                .andExpect(status().isForbidden());
         mockMvc.perform(post(apiUrl + "/deliverables").with(student2).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON).content("{\"title\": \"X\"}"))
                 .andExpect(status().isForbidden());
         mockMvc.perform(delete("/api/deliverables/" + deliverable.getId()).with(student2).with(csrf()))
                 .andExpect(status().isForbidden());
 
-        assertThat(internship.getProgress()).isZero();
         assertThat(deliverableService.findByInternship(internship.getId())).containsExactly(deliverable);
     }
 
     @Test
-    void studentCannotWriteObservationsNorTeacherDeclareProgress() throws Exception {
+    void studentCannotWriteObservationsNorDeclareProgress() throws Exception {
         mockMvc.perform(post(apiUrl + "/observations").with(student1).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON).content("{\"content\": \"X\"}"))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(put(apiUrl + "/progress").with(teacher1).with(csrf())
+        mockMvc.perform(put(apiUrl + "/progress").with(student1).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON).content("{\"progress\": 90}"))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     void changesWithoutCsrfTokenAreRefused() throws Exception {
-        mockMvc.perform(put(apiUrl + "/progress").with(student1)
+        mockMvc.perform(put(apiUrl + "/progress").with(teacher1)
                 .contentType(MediaType.APPLICATION_JSON).content("{\"progress\": 90}"))
                 .andExpect(status().isForbidden());
     }

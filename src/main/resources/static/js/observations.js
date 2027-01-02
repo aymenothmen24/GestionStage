@@ -9,6 +9,7 @@ const observationsUrl = "/api/internships/" + internshipId + "/observations";
 async function loadPage() {
     document.getElementById("details-tab").href = "/teacher/internships/" + internshipId;
     document.getElementById("meetings-tab").href = "/teacher/internships/" + internshipId + "/meetings";
+    document.getElementById("progress-tab").href = "/csr/progress.html?internship=" + internshipId;
     try {
         const internship = await callApi("/api/internships/" + internshipId);
         document.getElementById("student-name").textContent = "Stage de " + internship.studentName;

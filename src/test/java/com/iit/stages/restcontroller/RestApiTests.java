@@ -130,7 +130,7 @@ class RestApiTests {
     }
 
     @Test
-    @WithMockUser(username = "etudiant@test.example", roles = "STUDENT")
+    @WithMockUser(username = "enseignant@test.example", roles = "TEACHER")
     void declareProgress() throws Exception {
         mockMvc.perform(put(internshipUrl + "/progress").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"progress\": 60, \"note\": \"API terminée\"}"))
@@ -208,7 +208,7 @@ class RestApiTests {
     }
 
     @Test
-    @WithMockUser(username = "etudiant@test.example", roles = "STUDENT")
+    @WithMockUser(username = "enseignant@test.example", roles = "TEACHER")
     void completedInternshipRefusesProgress() throws Exception {
         for (int i = 0; i < InternshipStep.values().length; i++) {
             internshipService.validateCurrentStep(internshipId);

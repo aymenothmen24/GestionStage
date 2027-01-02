@@ -26,6 +26,8 @@
     <li class="nav-item"><a class="nav-link" th:classappend="${tab == 'meetings'} ? 'active'"
                             th:href="@{/teacher/internships/{id}/meetings(id=${id})}">Réunions</a></li>
     <li class="nav-item"><a class="nav-link"
+                            th:href="@{/csr/progress.html(internship=${id})}">Avancement</a></li>
+    <li class="nav-item"><a class="nav-link"
                             th:href="@{/csr/observations.html(internship=${id})}">Observations</a></li>
 </ul>
 

@@ -46,6 +46,17 @@ public class StudentSpaceController {
         return "student/dashboard";
     }
 
+    // Lecture seule : l'avancement est fixé par l'enseignant. Sans stage, retour au tableau de bord
+    @GetMapping("/progress")
+    public String progress(Model model) {
+        Optional<Internship> internship = findCurrentInternship();
+        if (internship.isEmpty()) {
+            return "redirect:/student";
+        }
+        model.addAttribute("internship", internship.get());
+        return "student/progress";
+    }
+
     // Sans stage, retour au tableau de bord
     @GetMapping("/observations")
     public String observations(Model model) {

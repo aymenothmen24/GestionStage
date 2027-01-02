@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Avancement', 'student', 'progress', ~{::main})}">
+<body>
+<main>
+    <!-- Lecture seule : l'avancement est fixé par l'enseignant encadrant -->
+    <div class="card">
+        <div class="card-heading">
+            <h2 class="section-title mb-0">Avancement actuel</h2>
+            <span class="fw-semibold" th:text="${internship.progress} + ' %'"></span>
+        </div>
+        <div th:replace="~{fragments :: progress(${internship.progress})}"></div>
+        <p class="text-muted small mt-2 mb-0">L'avancement est fixé par votre encadrant.</p>
+
+        <th:block th:unless="${#strings.isEmpty(internship.progressNote)}">
+            <h2 class="section-title mt-4">Commentaire de l'encadrant</h2>
+            <p class="text-block mb-0" th:text="${internship.progressNote}"></p>
+        </th:block>
+    </div>
+</main>
+</body>
+</html>

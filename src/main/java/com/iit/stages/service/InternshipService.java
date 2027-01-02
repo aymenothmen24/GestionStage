@@ -65,7 +65,7 @@ public class InternshipService {
         internshipRepository.delete(findById(id));
     }
 
-    // Utilisé par l'étudiant
+    // Utilisé par l'enseignant : fixe le pourcentage d'avancement
     @Transactional
     public Internship declareProgress(Long id, int progress, String note) {
         if (progress < 0 || progress > 100) {

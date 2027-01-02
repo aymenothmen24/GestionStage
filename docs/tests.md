@@ -43,5 +43,5 @@ Résultat du 01/01/2027, après la séparation des deux fronts (base H2 en mémo
 | Administrateur | Ajouter un stage avec une date de fin avant le début | Refus avec un message |
 | Enseignant | Ouvrir son espace | Seulement ses étudiants |
 | Enseignant | Valider les cinq étapes | Le stage passe à « Terminé » |
-| Étudiant | Déclarer 60 % d'avancement | La barre change sans recharger la page |
+| Enseignant | Fixer l'avancement d'un stage à 60 % | La barre change sans recharger la page |
 | Étudiant | Ouvrir `/admin` | « Accès refusé » |

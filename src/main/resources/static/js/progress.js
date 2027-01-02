@@ -1,18 +1,27 @@
-// L'étudiant déclare son avancement : la barre change sans recharger la page
+// L'enseignant fixe l'avancement d'un stage : la barre change sans recharger la page
 
 const form = document.getElementById("progress-form");
 const successBox = document.getElementById("success-message");
 
-// Adresse de l'API pour le stage de l'étudiant, connue après startPage()
-let internshipUrl = null;
+// L'adresse de la page donne l'id du stage : /csr/progress.html?internship=3
+const internshipId = Number(new URLSearchParams(window.location.search).get("internship"));
+const internshipUrl = "/api/internships/" + internshipId;
 
-async function loadProgress() {
+async function loadPage() {
+    document.getElementById("details-tab").href = "/teacher/internships/" + internshipId;
+    document.getElementById("meetings-tab").href = "/teacher/internships/" + internshipId + "/meetings";
+    document.getElementById("observations-tab").href = "/csr/observations.html?internship=" + internshipId;
     try {
         const internship = await callApi(internshipUrl);
+        document.getElementById("student-name").textContent = "Stage de " + internship.studentName;
         showProgress(internship);
+        // Stage terminé : l'avancement ne peut plus changer
+        form.classList.toggle("d-none", internship.status === "Terminé");
         document.getElementById("progress").value = internship.progress;
         document.getElementById("note").value = internship.progressNote || "";
     } catch (error) {
+        // Stage introuvable ou suivi par un autre enseignant : le formulaire ne sert à rien
+        form.classList.add("d-none");
         showError(error.message);
     }
 }
@@ -42,7 +51,4 @@ async function saveProgress(event) {
 }
 
 form.addEventListener("submit", saveProgress);
-startPage("Avancement", "student", "progress", async user => {
-    internshipUrl = "/api/internships/" + user.internshipId;
-    await loadProgress();
-});
+startPage("Avancement", "teacher", "dashboard", loadPage);

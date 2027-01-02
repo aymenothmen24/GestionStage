@@ -54,7 +54,7 @@ public class Internship {
     @Column(nullable = false, columnDefinition = "varchar(20)")
     private InternshipStep currentStep = InternshipStep.ANALYSIS;
 
-    // Avancement déclaré par l'étudiant, en pourcentage
+    // Avancement fixé par l'enseignant encadrant, en pourcentage
     @Min(value = 0, message = "Le minimum est 0")
     @Max(value = 100, message = "Le maximum est 100")
     private int progress;

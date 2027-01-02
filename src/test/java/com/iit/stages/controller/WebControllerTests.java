@@ -120,6 +120,7 @@ class WebControllerTests {
     @WithMockUser(username = "etudiant@test.example", roles = "STUDENT")
     void studentPagesAreAvailable() throws Exception {
         checkPage("/student", "student/dashboard");
+        checkPage("/student/progress", "student/progress");
         checkPage("/student/observations", "student/observations");
     }
 
@@ -235,6 +236,7 @@ class WebControllerTests {
 
         mockMvc.perform(get("/student")).andExpect(status().isOk())
                 .andExpect(model().attributeDoesNotExist("internship"));
+        mockMvc.perform(get("/student/progress")).andExpect(redirectedUrl("/student"));
         mockMvc.perform(get("/student/observations")).andExpect(redirectedUrl("/student"));
     }
 

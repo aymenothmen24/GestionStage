@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-/** Avancement déclaré par l'étudiant. */
+/** Avancement fixé par l'enseignant encadrant. */
 public record ProgressDto(
         @NotNull(message = "L'avancement est obligatoire")
         @Min(value = 0, message = "Le minimum est 0")

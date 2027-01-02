@@ -111,7 +111,8 @@ public class InternshipService {
         }
     }
 
-    private void checkNotCompleted(Internship internship) {
+    // Utilisé aussi par MeetingService
+    void checkNotCompleted(Internship internship) {
         if (internship.getStatus() == InternshipStatus.COMPLETED) {
             throw new BusinessException("Ce stage est déjà terminé");
         }

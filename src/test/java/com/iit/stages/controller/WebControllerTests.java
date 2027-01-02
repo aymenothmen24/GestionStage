@@ -30,6 +30,7 @@ import com.iit.stages.entity.Company;
 import com.iit.stages.entity.FollowUpMeeting;
 import com.iit.stages.entity.Internship;
 import com.iit.stages.entity.InternshipStep;
+import com.iit.stages.entity.InternshipStep;
 import com.iit.stages.entity.Observation;
 import com.iit.stages.entity.Student;
 import com.iit.stages.entity.Teacher;
@@ -203,6 +204,19 @@ class WebControllerTests {
         assertThat(meetingService.findById(meeting.getId()).getSubject()).isEqualTo("Point modifié");
 
         mockMvc.perform(post(meetingUrl + "/delete").with(csrf())).andExpect(redirectedUrl(listUrl));
+        assertThat(meetingService.findByInternship(internship.getId())).isEmpty();
+    }
+
+    @Test
+    @WithMockUser(username = "enseignant@test.example", roles = "TEACHER")
+    void cannotAddMeetingToCompletedInternship() throws Exception {
+        for (int i = 0; i < InternshipStep.values().length; i++) {
+            internshipService.validateCurrentStep(internship.getId());
+        }
+        String listUrl = "/teacher/internships/" + internship.getId() + "/meetings";
+        mockMvc.perform(post(listUrl).with(csrf()).param("subject", "Point 1").param("meetingDate", "2027-06-01T10:00"))
+                .andExpect(view().name("teacher/meetings"))
+                .andExpect(model().attribute("error", "Ce stage est déjà terminé"));
         assertThat(meetingService.findByInternship(internship.getId())).isEmpty();
     }
 

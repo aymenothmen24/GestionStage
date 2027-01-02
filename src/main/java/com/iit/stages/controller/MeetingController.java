@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.iit.stages.entity.FollowUpMeeting;
+import com.iit.stages.service.BusinessException;
 import com.iit.stages.service.CurrentUserService;
 import com.iit.stages.service.MeetingService;
 
@@ -51,7 +52,12 @@ public class MeetingController {
         if (result.hasErrors()) {
             return showList(internshipId, model);
         }
-        meetingService.create(internshipId, meeting);
+        try {
+            meetingService.create(internshipId, meeting);
+        } catch (BusinessException exception) {
+            model.addAttribute("error", exception.getMessage());
+            return showList(internshipId, model);
+        }
         redirectAttributes.addFlashAttribute("success", "Réunion ajoutée");
         return "redirect:/teacher/internships/" + internshipId + "/meetings";
     }

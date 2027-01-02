@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.iit.stages.entity.FollowUpMeeting;
+import com.iit.stages.entity.Internship;
 import com.iit.stages.repository.FollowUpMeetingRepository;
 
 @Service
@@ -28,9 +29,12 @@ public class MeetingService {
                 .orElseThrow(() -> new ResourceNotFoundException("Réunion introuvable"));
     }
 
+    // Pas de nouvelle réunion pour un stage terminé. Les anciennes restent modifiables (compte rendu)
     @Transactional
     public FollowUpMeeting create(Long internshipId, FollowUpMeeting meeting) {
-        meeting.setInternship(internshipService.findById(internshipId));
+        Internship internship = internshipService.findById(internshipId);
+        internshipService.checkNotCompleted(internship);
+        meeting.setInternship(internship);
         return meetingRepository.save(meeting);
     }
 

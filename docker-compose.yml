@@ -53,17 +53,5 @@ services:
       db:
         condition: service_healthy
 
-  # phpMyAdmin : voir les tables dans le navigateur, sans écrire de SQL
-  phpmyadmin:
-    image: phpmyadmin:5.2
-    ports:
-      # 127.0.0.1 : accessible seulement depuis ce PC
-      - "127.0.0.1:8082:80"
-    environment:
-      PMA_HOST: db
-    depends_on:
-      db:
-        condition: service_healthy
-
 volumes:
   db-data:

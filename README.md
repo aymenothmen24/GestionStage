@@ -53,7 +53,7 @@ Nginx reçoit toutes les requêtes et transmet à `app` celles qui ne sont pas p
 | Arrêter en gardant les données | `docker compose down` |
 | Arrêter et **effacer les données** | `docker compose down -v` |
 
-Pour voir les tables : phpMyAdmin sur http://localhost:8082 (utilisateur `stages`, mot de passe `stages123`).
+Pour voir les tables : `docker compose exec db mysql -ustages -pstages123 gestion_stages -e "SHOW TABLES;"`
 
 La base de Docker est séparée de celle de XAMPP : elle est vide au premier lancement.
 

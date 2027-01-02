@@ -17,6 +17,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import jakarta.persistence.EntityManager;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +31,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.iit.stages.entity.Company;
 import com.iit.stages.entity.FollowUpMeeting;
 import com.iit.stages.entity.Internship;
-import com.iit.stages.entity.InternshipStep;
 import com.iit.stages.entity.InternshipStep;
 import com.iit.stages.entity.Observation;
 import com.iit.stages.entity.Student;
@@ -62,6 +63,8 @@ class WebControllerTests {
     private MeetingService meetingService;
     @Autowired
     private ObservationService observationService;
+    @Autowired
+    private EntityManager entityManager;
 
     private Teacher teacher;
     private Student student;
@@ -187,6 +190,21 @@ class WebControllerTests {
                 .andExpect(redirectedUrl("/admin/assignments"));
 
         assertThat(studentService.findById(newStudent.getId()).getTeacher()).isEqualTo(teacher);
+    }
+
+    @Test
+    void deleteInternshipKeepsStudent() throws Exception {
+        // Vide la mémoire d'Hibernate : le stage est relu en base, comme dans une vraie requête
+        entityManager.flush();
+        entityManager.clear();
+
+        mockMvc.perform(post("/admin/internships/" + internship.getId() + "/delete").with(csrf()))
+                .andExpect(redirectedUrl("/admin/internships"));
+        entityManager.flush();
+        entityManager.clear();
+
+        assertThat(internshipService.findByStudent(student.getId())).isEmpty();
+        assertThat(studentService.findById(student.getId()).getInternship()).isNull();
     }
 
     @Test

@@ -62,7 +62,10 @@ public class InternshipService {
 
     @Transactional
     public void delete(Long id) {
-        internshipRepository.delete(findById(id));
+        Internship internship = findById(id);
+        // L'étudiant est gardé : il ne doit plus pointer vers le stage supprimé
+        internship.getStudent().setInternship(null);
+        internshipRepository.delete(internship);
     }
 
     // Utilisé par l'enseignant : fixe le pourcentage d'avancement
